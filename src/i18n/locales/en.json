@@ -73,9 +73,34 @@
     "sliderPrev": "Previous view",
     "sliderNext": "Next view",
     "orderProduct": "Order / Inquire Product",
+    "requestQuote": "Request a Quote",
     "fullCatalogCta": "Request full catalog",
     "catalogEmailSubject": "SUBLiMS Catalog Request",
     "waProductMsg": "Hello SUBLiMS, I am interested in pallet type {{code}} ({{size}}). Please provide availability and pricing details."
+  },
+  "quoteModal": {
+    "eyebrow": "Quote Request",
+    "close": "Close quote form",
+    "fields": {
+      "senderName": "Name",
+      "senderNamePlaceholder": "Enter your name",
+      "companyName": "Company Name",
+      "companyNamePlaceholder": "Enter company name",
+      "phone": "Phone / WhatsApp Number",
+      "phonePlaceholder": "e.g. +62 812 3456 7890",
+      "email": "Email Address",
+      "emailPlaceholder": "name@company.com",
+      "quantity": "Product Quantity",
+      "quantityPlaceholder": "Enter quantity",
+      "shippingAddress": "Shipping Address",
+      "shippingAddressPlaceholder": "Enter full shipping address"
+    },
+    "submit": "Request a Quote",
+    "submitting": "Sending request...",
+    "successTitle": "Quote Request Sent",
+    "successDesc": "Thank you. Our team has received your quote request for {{code}} and will reach out to you shortly via email or phone.",
+    "closeBtn": "Close",
+    "errorGeneric": "Failed to send request. Please try again in a moment."
   },
   "contact": {
     "eyebrow": "Contact Us",

@@ -1,15 +1,17 @@
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
+import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
 import path from "node:path";
 
+import { processQuoteRequest } from "./api/send-quote";
 import siteConfiguration from "./.figma/make/site.json";
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development";
+  const env = loadEnv(mode, process.cwd(), "");
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : "/",
@@ -25,6 +27,7 @@ export default defineConfig(({ mode }) => {
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: "/src/**/*.stories.{ts,tsx,js,jsx}" }),
       figmaLinkedPackageSourcemaps(),
+      quoteApiPlugin(env),
     ],
     resolve: {
       alias: {
@@ -486,6 +489,51 @@ function figmaLinkedPackageSourcemaps(): Plugin {
       });
       delete map.sourceRoot;
       return { code: code.replace(sourceMappingUrl, ""), map };
+    },
+  };
+}
+
+function quoteApiPlugin(env: Record<string, string>): Plugin {
+  return {
+    name: "quote-api-middleware",
+    configureServer(server) {
+      server.middlewares.use("/api/send-quote", (req, res, next) => {
+        if (req.method !== "POST") {
+          next();
+          return;
+        }
+
+        let raw = "";
+        req.on("data", (chunk: Buffer | string) => {
+          raw += chunk.toString();
+        });
+        req.on("end", async () => {
+          let payload: Record<string, unknown>;
+          try {
+            payload = raw ? JSON.parse(raw) : {};
+          } catch {
+            res.statusCode = 400;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ error: "Invalid JSON payload" }));
+            return;
+          }
+
+          try {
+            const result = await processQuoteRequest(payload, { ...process.env, ...env });
+            res.statusCode = result.status;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify(result.body));
+          } catch (err) {
+            res.statusCode = 502;
+            res.setHeader("Content-Type", "application/json");
+            res.end(
+              JSON.stringify({
+                error: err instanceof Error ? err.message : "Failed to reach Resend API.",
+              }),
+            );
+          }
+        });
+      });
     },
   };
 }

@@ -311,7 +311,7 @@ main {
   color: rgba(255, 255, 255, 0.85);
 }
 
-.eyebrow > span {
+.eyebrow>span {
   width: 26px;
   height: 2px;
   background: var(--brand);
@@ -490,7 +490,7 @@ h2 em {
   border-right: 1px solid var(--line-light);
 }
 
-.principle + .principle {
+.principle+.principle {
   padding-left: 36px;
 }
 
@@ -498,7 +498,7 @@ h2 em {
   border-right: 0;
 }
 
-.principle > span {
+.principle>span {
   font-size: 11px;
   font-weight: 700;
   color: var(--brand);
@@ -725,6 +725,7 @@ h2 em {
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1076,6 +1077,7 @@ h2 em {
   flex-direction: column;
   gap: 4px;
   margin-top: 14px;
+  padding-bottom: 20px;
 }
 
 .spec-row {
@@ -1106,28 +1108,43 @@ h2 em {
 }
 
 .product-card-action {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: auto;
+  padding: 13px 20px;
+  width: 100%;
+  background: #000000;
+  border: none;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
   font-weight: 600;
-  color: #000000;
+  color: #ffffff;
   text-decoration: none;
+  cursor: pointer;
   transition:
-    opacity 180ms ease,
+    background 180ms ease,
     color 180ms ease;
 }
 
 .product-card-action svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 180ms ease;
 }
 
 .product-card-action:hover {
-  opacity: 0.65;
+  background: var(--brand);
+  border-color: transparent;
+  color: #000000;
+}
+
+.product-card-action:hover svg {
+  transform: translateX(3px);
 }
 
 .catalog-cta {
@@ -1203,7 +1220,7 @@ h2 em {
   border-top: 1px solid var(--line-light);
 }
 
-.contact-details > div {
+.contact-details>div {
   padding-right: 30px;
 }
 
@@ -1455,7 +1472,7 @@ footer p {
   }
 
   .principle,
-  .principle + .principle {
+  .principle+.principle {
     min-height: 0;
     padding: 30px 0 34px;
     border-right: 0;
@@ -1732,6 +1749,7 @@ footer p {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -1742,8 +1760,268 @@ footer p {
     opacity: 0;
     transform: translateY(16px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+/* Product Quote Request Modal */
+.quote-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: modalFadeIn 220ms ease-out;
+}
+
+.quote-modal-box {
+  background: #ffffff;
+  color: #000000;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: modalSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quote-modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.quote-modal-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quote-modal-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.quote-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.quote-modal-close:hover {
+  background: #f3f4f6;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.quote-modal-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-modal-title {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #000000;
+  background: var(--brand);
+  padding: 6px 16px;
+  border-radius: 9999px;
+  margin: 0;
+}
+
+.quote-modal-size {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.quote-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.quote-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .quote-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-field-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.quote-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quote-label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.quote-input {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #000000;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.quote-input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.quote-input:focus {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.quote-textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.quote-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 15px 24px;
+  border-radius: 9999px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 120ms ease;
+}
+
+.quote-submit-btn:hover:not(:disabled) {
+  background: var(--brand);
+  color: #000000;
+}
+
+.quote-submit-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.quote-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.quote-submit-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.quote-error-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.quote-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 12px 0 4px;
+}
+
+.quote-success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: var(--brand);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-success-title {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.quote-success-desc {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(0, 0, 0, 0.72);
 }

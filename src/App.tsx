@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import LanguageModal from "./components/LanguageModal";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { ProductImageSlider } from "./components/ProductImageSlider";
+import QuoteModal, { type QuoteProduct } from "./components/QuoteModal";
 
 const heroVideo = "/video/SUBLiMS.mp4";
 
@@ -230,6 +231,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isFiltersSticky, setIsFiltersSticky] = useState(false);
+  const [quoteProduct, setQuoteProduct] = useState<QuoteProduct | null>(null);
   const filtersSentinelRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -576,6 +578,14 @@ export default function App() {
                         <span className="spec-value">{formatAccess(product.handPallet)}</span>
                       </div>
                     </div>
+                    <button
+                      type="button"
+                      className="product-card-action"
+                      onClick={() => setQuoteProduct({ code: product.code, size: product.size })}
+                    >
+                      <span>{t("catalog.requestQuote")}</span>
+                      <ArrowIcon />
+                    </button>
                   </div>
                 </article>
               );
@@ -634,6 +644,7 @@ export default function App() {
           </a>
         </footer>
       </main>
+      <QuoteModal product={quoteProduct} onClose={() => setQuoteProduct(null)} />
     </>
   );
 }

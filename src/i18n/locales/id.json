@@ -73,9 +73,34 @@
     "sliderPrev": "Lihat tampak sebelumnya",
     "sliderNext": "Lihat tampak berikutnya",
     "orderProduct": "Pesan / Tanya Produk",
+    "requestQuote": "Minta Penawaran",
     "fullCatalogCta": "Minta katalog lengkap",
     "catalogEmailSubject": "Permintaan Katalog SUBLiMS",
     "waProductMsg": "Halo SUBLiMS, saya tertarik dengan pallet tipe {{code}} ({{size}}). Mohon info ketersediaan dan penawaran harga."
+  },
+  "quoteModal": {
+    "eyebrow": "Permintaan Penawaran",
+    "close": "Tutup formulir penawaran",
+    "fields": {
+      "senderName": "Nama",
+      "senderNamePlaceholder": "Masukkan nama Anda",
+      "companyName": "Nama Perusahaan",
+      "companyNamePlaceholder": "Masukkan nama perusahaan",
+      "phone": "Nomor Telepon / WhatsApp",
+      "phonePlaceholder": "Contoh: 081234567890",
+      "email": "Alamat Email",
+      "emailPlaceholder": "nama@perusahaan.com",
+      "quantity": "Jumlah Produk",
+      "quantityPlaceholder": "Masukkan jumlah unit",
+      "shippingAddress": "Alamat Pengiriman",
+      "shippingAddressPlaceholder": "Masukkan alamat lengkap pengiriman"
+    },
+    "submit": "Minta Penawaran",
+    "submitting": "Mengirim permintaan...",
+    "successTitle": "Permintaan Penawaran Terkirim",
+    "successDesc": "Terima kasih. Tim kami telah menerima permintaan penawaran untuk {{code}} dan akan segera menghubungi Anda melalui email atau telepon.",
+    "closeBtn": "Tutup",
+    "errorGeneric": "Gagal mengirim permintaan. Silakan coba lagi beberapa saat."
   },
   "contact": {
     "eyebrow": "Kontak Kami",
