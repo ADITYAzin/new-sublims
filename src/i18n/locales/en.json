@@ -70,6 +70,7 @@
     },
     "viewTop": "Top View",
     "viewBottom": "Bottom View",
+    "viewSide": "Side View",
     "sliderPrev": "Previous view",
     "sliderNext": "Next view",
     "orderProduct": "Order / Inquire Product",

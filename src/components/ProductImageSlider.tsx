@@ -5,42 +5,59 @@ interface ProductImageSliderProps {
   code: string;
 }
 
+const WEBP_PRODUCTS = new Set([
+  "SNM1210-16H",
+  "SNM1210-16W",
+  "SS1111-15W",
+  "SS1210-15W",
+  "SS1212-15W",
+  "SSP16",
+]);
+
+const THREE_VIEW_PRODUCTS = new Set(["SSP16"]);
+
 export function ProductImageSlider({ code }: ProductImageSliderProps) {
   const { t } = useTranslation();
-  const [slideIndex, setSlideIndex] = useState<0 | 1>(0);
-  const [imgErrorA, setImgErrorA] = useState(false);
-  const [imgErrorB, setImgErrorB] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
+
+  const ext = WEBP_PRODUCTS.has(code) ? "webp" : "png";
+  const encodedCode = encodeURIComponent(code);
 
   const slides = [
     {
       id: "A",
       label: t("catalog.viewTop", "Tampak Atas"),
-      shortLabel: "A (Atas)",
-      src: `/images/pallet-img/${encodeURIComponent(code)} - A.png`,
-      hasError: imgErrorA,
-      onError: () => setImgErrorA(true),
+      src: `/images/pallet-img/${encodedCode} - A.${ext}`,
     },
     {
       id: "B",
       label: t("catalog.viewBottom", "Tampak Bawah"),
-      shortLabel: "B (Bawah)",
-      src: `/images/pallet-img/${encodeURIComponent(code)} - B.png`,
-      hasError: imgErrorB,
-      onError: () => setImgErrorB(true),
+      src: `/images/pallet-img/${encodedCode} - B.${ext}`,
     },
   ];
 
+  if (THREE_VIEW_PRODUCTS.has(code)) {
+    slides.push({
+      id: "C",
+      label: t("catalog.viewSide", "Tampak Samping"),
+      src: `/images/pallet-img/${encodedCode} - C.${ext}`,
+    });
+  }
+
+  const maxIndex = slides.length - 1;
+
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setSlideIndex((prev) => (prev === 0 ? 1 : 0));
+    setSlideIndex((prev) => (prev === 0 ? maxIndex : prev - 1));
   };
 
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setSlideIndex((prev) => (prev === 0 ? 1 : 0));
+    setSlideIndex((prev) => (prev === maxIndex ? 0 : prev + 1));
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -53,14 +70,11 @@ export function ProductImageSlider({ code }: ProductImageSliderProps) {
     const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
     const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
 
-    // Detect horizontal swipe if deltaX is sufficiently larger than deltaY
     if (Math.abs(deltaX) > 30 && Math.abs(deltaX) > Math.abs(deltaY)) {
       if (deltaX < 0) {
-        // Swiped left -> next
-        setSlideIndex(1);
+        setSlideIndex((prev) => Math.min(maxIndex, prev + 1));
       } else {
-        // Swiped right -> prev
-        setSlideIndex(0);
+        setSlideIndex((prev) => Math.max(0, prev - 1));
       }
     }
     touchStartXRef.current = null;
@@ -81,7 +95,7 @@ export function ProductImageSlider({ code }: ProductImageSliderProps) {
         >
           {slides.map((slide, idx) => (
             <div className="product-slider-item" key={slide.id}>
-              {slide.hasError ? (
+              {imgErrors[slide.id] ? (
                 <div className="product-slider-fallback">
                   <svg className="pallet-graphic" viewBox="0 0 320 190" fill="none" aria-hidden="true">
                     <path d="m34 93 126-62 127 62-127 63L34 93Z" stroke="#000000" strokeWidth="2" />
@@ -97,7 +111,7 @@ export function ProductImageSlider({ code }: ProductImageSliderProps) {
                   alt={`${code} - ${slide.label}`}
                   className="product-slider-img"
                   loading={idx === 0 ? "eager" : "lazy"}
-                  onError={slide.onError}
+                  onError={() => setImgErrors((prev) => ({ ...prev, [slide.id]: true }))}
                   draggable={false}
                 />
               )}
@@ -152,47 +166,34 @@ export function ProductImageSlider({ code }: ProductImageSliderProps) {
       {/* Pill Angle Indicator & Dots Toggle */}
       <div className="product-slider-controls">
         <div className="product-slider-tabs">
-          <button
-            type="button"
-            className={`slider-tab-btn ${slideIndex === 0 ? "is-active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setSlideIndex(0);
-            }}
-          >
-            {t("catalog.viewTop", "Tampak Atas")}
-          </button>
-          <button
-            type="button"
-            className={`slider-tab-btn ${slideIndex === 1 ? "is-active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setSlideIndex(1);
-            }}
-          >
-            {t("catalog.viewBottom", "Tampak Bawah")}
-          </button>
+          {slides.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`slider-tab-btn ${slideIndex === idx ? "is-active" : ""}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSlideIndex(idx);
+              }}
+            >
+              {slide.label}
+            </button>
+          ))}
         </div>
 
         <div className="product-slider-dots">
-          <button
-            type="button"
-            className={`slider-dot ${slideIndex === 0 ? "is-active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setSlideIndex(0);
-            }}
-            aria-label={t("catalog.viewTop", "Tampak Atas")}
-          />
-          <button
-            type="button"
-            className={`slider-dot ${slideIndex === 1 ? "is-active" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setSlideIndex(1);
-            }}
-            aria-label={t("catalog.viewBottom", "Tampak Bawah")}
-          />
+          {slides.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`slider-dot ${slideIndex === idx ? "is-active" : ""}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSlideIndex(idx);
+              }}
+              aria-label={slide.label}
+            />
+          ))}
         </div>
       </div>
     </div>
